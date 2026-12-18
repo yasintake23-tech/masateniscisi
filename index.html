@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no" />
+  <meta name="theme-color" content="#07111f" />
+  <meta name="description" content="Neon Rally — Three.js ile gerçek zamanlı 3D masa tenisi oyunu." />
+  <title>Neon Rally | 3D Masa Tenisi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.164.1/build/three.module.js"
+      }
+    }
+  </script>
+</head>
+<body>
+  <main id="game-shell" aria-label="Neon Rally masa tenisi oyunu">
+    <canvas id="game-canvas"></canvas>
+
+    <section id="start-screen" class="screen-overlay visible" aria-labelledby="game-title">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="pulse-dot"></span> 3D ARENA / LIVE MATCH</p>
+        <h1 id="game-title">NEON<br /><em>RALLY</em></h1>
+        <p class="tagline">Reflekslerini keskinleştir.<br />Ritmi yakala, masayı ele geçir.</p>
+        <div class="menu-actions">
+          <button id="play-button" class="primary-button" type="button"><span>Maça başla</span><strong>→</strong></button>
+          <div class="difficulty-picker" role="group" aria-label="Zorluk seviyesi">
+            <span>Zorluk</span>
+            <button class="difficulty-button active" data-difficulty="rookie" type="button">Rookie</button>
+            <button class="difficulty-button" data-difficulty="pro" type="button">Pro</button>
+            <button class="difficulty-button" data-difficulty="elite" type="button">Elite</button>
+          </div>
+        </div>
+        <div class="control-hint"><span class="mouse-icon">⌁</span> Fare veya dokunmatik ile raketi hareket ettir <span class="hint-divider">·</span> <kbd>SPACE</kbd> servis</div>
+      </div>
+      <div class="hero-stats" aria-label="Oyun özellikleri">
+        <div><strong>60</strong><span>FPS hedefi</span></div>
+        <div><strong>3D</strong><span>Gerçek zamanlı</span></div>
+        <div><strong>AI</strong><span>Akıllı rakip</span></div>
+      </div>
+    </section>
+
+    <section id="hud" class="hud" aria-live="polite">
+      <div class="hud-topline">
+        <div class="brand-mark"><span class="pulse-dot"></span><span>NEON RALLY</span></div>
+        <div class="match-status"><span id="status-dot"></span><span id="status-label">HAZIR</span></div>
+        <div class="hud-actions">
+          <button id="sound-button" class="icon-button" type="button" aria-label="Sesi aç/kapat">◖</button>
+          <button id="pause-button" class="icon-button" type="button" aria-label="Oyunu duraklat">Ⅱ</button>
+        </div>
+      </div>
+      <div class="scoreboard">
+        <div class="player-card player-card-you"><span class="player-label">SEN</span><strong id="player-score">0</strong></div>
+        <div class="score-divider"><span>SET 01</span><i></i><small id="rally-count">RALLY 00</small></div>
+        <div class="player-card player-card-ai"><span class="player-label">CPU / <span id="difficulty-label">ROOKIE</span></span><strong id="ai-score">0</strong></div>
+      </div>
+      <div class="game-message" id="game-message">Servis için dokun veya SPACE'e bas</div>
+      <div class="mobile-controls"><button id="mobile-serve" class="serve-button" type="button">SERVİS <span>↗</span></button></div>
+    </section>
+
+    <section id="pause-screen" class="screen-overlay pause-overlay" aria-labelledby="pause-title">
+      <div class="pause-card">
+        <p class="eyebrow">MATCH PAUSED</p>
+        <h2 id="pause-title">Bir nefes al.</h2>
+        <p>Rally seni bekliyor.</p>
+        <button id="resume-button" class="primary-button" type="button"><span>Devam et</span><strong>→</strong></button>
+        <button id="restart-button" class="text-button" type="button">Maçı yeniden başlat</button>
+      </div>
+    </section>
+
+    <section id="result-screen" class="screen-overlay" aria-labelledby="result-title">
+      <div class="result-card">
+        <p class="eyebrow" id="result-kicker">MATCH COMPLETE</p>
+        <h2 id="result-title">Kazandın!</h2>
+        <p id="result-subtitle">Masanın ritmi sende.</p>
+        <div class="final-score"><span id="final-player-score">0</span><b>—</b><span id="final-ai-score">0</span></div>
+        <button id="again-button" class="primary-button" type="button"><span>Rövanş</span><strong>↻</strong></button>
+        <button id="menu-button" class="text-button" type="button">Ana menü</button>
+      </div>
+    </section>
+  </main>
+  <script type="module" src="game.js"></script>
+</body>
+</html>
